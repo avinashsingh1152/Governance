@@ -1,0 +1,73 @@
+.glow {
+  font-size: 25px;
+  color: rgb(0, 0, 0);
+  text-align: center;
+  animation: glow 1s ease-in-out infinite alternate;
+  font-family: cursive;
+}
+.text-color-header {
+  color: #000080;
+}
+.header-color {
+  background-image: linear-gradient(to right, #ff9933, #ffff, #008000);
+  height: 60px;
+}
+.header-image {
+  height: 40px;
+  width: 25px;
+  padding-top: 1px;
+}
+.login-image {
+  height: 30px;
+  width: 30px;
+}
+.tooltip-custom {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted black;
+  cursor: pointer;
+}
+
+.tooltip-custom .tooltiptext-custom {
+  visibility: hidden;
+  width: auto;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 3px;
+  /* Position the tooltip */
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 50%;
+  margin-left: -500%;
+}
+
+.tooltip-custom:hover .tooltiptext-custom {
+  visibility: visible;
+}
+.stats li {
+  display: inline;
+  list-style-type: none;
+  float: left;
+}
+.header-bg-color {
+  background-image: linear-gradient(to right, #ff9933, #ffff, #008000);
+}
+a {
+  text-decoration: none;
+}
+li {
+  margin-left: 30px;
+}
+.backImageGovernance {
+  height: 70vh;
+  width: 25vw;
+  background-position: top center;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}

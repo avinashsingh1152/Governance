@@ -1,0 +1,39 @@
+<nav class="navbar text-color-header header-bg-color">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <a routerLink="/">
+        <img
+          src="../../../assets/governance.png"
+          class="header-image"
+        />
+        &nbsp; <span style="font-family: Arial, Helvetica, sans-serif; font-size: large;">Governance</span>
+      </a>
+    </div>
+    <ul class="nav stats">
+      <li *ngIf="!loginboolen">
+        <a routerLink="/login">
+          <div class="tooltip-custom">
+            <img class="login-image" src="../../../assets/login.png"/>
+            <span class="tooltiptext-custom">LogIn&nbsp;/&nbsp;Register</span>
+          </div>
+        </a>
+      </li>
+      <li *ngIf="loginboolen">
+        <a routerLink="/tenant" style="text-decoration: none;">
+          <div class="tooltip-custom" (click)="edit()">
+            <img class="login-image" src="../../../assets/edit.svg"/>
+            <span class="tooltiptext-custom">Edit</span>
+          </div>
+        </a>
+      </li>
+      <li *ngIf="loginboolen">
+        <a routerLink="/tenant">
+          <div class="tooltip-custom" (click)="logout()">
+            <img class="login-image" src="../../../assets/arrow.svg"/>
+            <span class="tooltiptext-custom">Logout</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

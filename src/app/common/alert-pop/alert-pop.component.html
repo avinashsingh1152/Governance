@@ -1,0 +1,24 @@
+<!-- <mat-dialog-content>
+  <h2 mat-dialog-title>Choose your Registration Option</h2>
+</mat-dialog-content>
+<mat-dialog-actions align="center">
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="onConfirmClick()"
+    tabindex="1"
+  >
+    {{ confirmButtonText }}
+  </button>
+  <button mat-raised-button color="warn" mat-dialog-close tabindex="-1">
+    {{ cancelButtonText }}
+  </button>
+</mat-dialog-actions> -->
+<h2>Choose your Registration Option</h2>
+<button class="btn btn-primary buttonWidth" (click)="tenant()">
+  Tenant
+</button>
+&nbsp; &nbsp;
+<button class="btn btn-info buttonWidth" (click)="landlord()">
+  Landlord
+</button>

@@ -1,0 +1,15 @@
+header {
+  position: fixed;
+  width: 100%;
+  left: 0;
+  top: 0;
+  z-index: 1001;
+  &.fixed {
+    // Styles for a fixed header
+  }
+}
+
+.header-color {
+    background-image: linear-gradient(to right, #ff9933 , #ffff, #008000);
+    height: 30px;
+}
