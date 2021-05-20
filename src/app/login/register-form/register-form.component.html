@@ -1,0 +1,229 @@
+<button (click)="tenantLogin()">asdsdas</button>
+ ==== {{uploadProgress| async}}| {{tenantPath}} ======
+<!-- Tenant -->
+<div *ngIf="data === 'tenant'" class="bg-gradient-primary padStyle">
+  <div class="container">
+    <div class="card o-hidden border-0 shadow-lg my-5">
+      <div class="card-body p-0">
+        <div
+          class="pt-3 pb-1 text-center"
+          style="background-color: rgb(170, 212, 150)"
+        >
+          <h1 class="h4 text-gray-900 mb-4">Create an Account!</h1>
+        </div>
+        <div class="row">
+          <div class="col-lg-5 d-none d-lg-block bgImage">
+            <img src="../../../assets/tenant/tenant.jpg" />
+          </div>
+          <div class="col-lg-7">
+            <div class="p-3">
+              <form
+                class="user"
+                (ngSubmit)="tenantLogin()"
+                [formGroup]="tenantForm"
+                novalidate
+              >
+                <div class="form-group">
+                  <input
+                    type="text"
+                    class="form-control form-control-user"
+                    placeholder="Full Name"
+                    formControlName="tenantFormFullName"
+                  />
+                  <p
+                    class="pt-2 text-danger center"
+                    *ngIf="
+                      !tenantForm.get('tenantFormFullName').valid &&
+                      tenantForm.get('tenantFormFullName').touched
+                    "
+                  >
+                    Full Name is Required.
+                  </p>
+                </div>
+                <div class="form-group">
+                  <input
+                    type="email"
+                    class="form-control form-control-user"
+                    id="exampleInputEmail"
+                    placeholder="Email Address"
+                    formControlName="tenantFormEmail"
+                  />
+                  <p
+                    class="pt-2 text-danger center"
+                    *ngIf="
+                      tenantForm.get('tenantFormEmail').touched &&
+                      !tenantForm.get('tenantFormEmail').valid
+                    "
+                  >
+                    Email must be Valid | Email is Required.
+                  </p>
+                </div>
+                <div class="form-group">
+                  <input
+                    type="text"
+                    class="form-control form-control-user"
+                    id="exampleInputEmail"
+                    placeholder="Permanent Address"
+                    formControlName="tenantFormAddress"
+                  />
+                  <p
+                    class="pt-2 text-danger center"
+                    *ngIf="
+                      !tenantForm.get('tenantFormAddress').valid &&
+                      tenantForm.get('tenantFormAddress').touched
+                    "
+                  >
+                    Address is Required.
+                  </p>
+                </div>
+                <!-- Document Upload -->
+                <div class="pt-1 form-group row">
+                  <div class="col-sm-4 mb-2 mb-sm-0">
+                    <h3 class="fileDesign">Profile Picture</h3>
+                  </div>
+                  <div class="col-sm-8">
+                    <input
+                      type="file"
+                      (change)="fileUploadTenant($event, 'tenantFormPhoto')"
+                      class="choose"
+                      placeholder="First Name"
+                      formControlName="tenantFormPhoto"
+                    />
+                  </div>
+                </div>
+                <div class="pt-1 form-group row">
+                  <div class="col-sm-4 mb-2 mb-sm-0">
+                    <h3 class="fileDesign">Aadhar</h3>
+                  </div>
+                  <div class="col-sm-8">
+                    <input
+                      type="file"
+                      (change)="fileUploadTenant($event, 'tenantFormAadhar')"
+                      class="choose"
+                      placeholder="First Name"
+                      formControlName="tenantFormAadhar"
+                    />
+                  </div>
+                  <p
+                    class="pt-2 text-danger center"
+                    *ngIf="
+                      !tenantForm.get('tenantFormAadhar').valid &&
+                      tenantForm.get('tenantFormAadhar').touched
+                    "
+                  >
+                    Aadhar is Required.
+                  </p>
+                </div>
+                <div class="pt-1 form-group row">
+                  <div class="col-sm-4 mb-2 mb-sm-0">
+                    <h3 class="fileDesign">College ID Card | Pan Card</h3>
+                  </div>
+                  <div class="col-sm-8">
+                    <input
+                      type="file"
+                      (change)="fileUploadTenant($event, 'tenantFormCollegePanCard')"
+                      class="choose"
+                      formControlName="tenantFormCollegePanCard"
+                    />
+                  </div>
+                  <p
+                    class="pt-2 text-danger center"
+                    *ngIf="
+                      !tenantForm.get('tenantFormCollegePanCard').valid &&
+                      tenantForm.get('tenantFormCollegePanCard').touched
+                    "
+                  >
+                    College ID Card | Pan Card is Required.
+                  </p>
+                </div>
+                <!-- Profil Image, Aadhar, Pancard/CollegeId -->
+                <div class="form-group">
+                  <input
+                    type="text"
+                    class="form-control form-control-user"
+                    placeholder="Guardian Full Name"
+                    formControlName="tenantFormGuardianName"
+                  />
+                  <p
+                    class="pt-2 text-danger center"
+                    *ngIf="
+                      !tenantForm.get('tenantFormGuardianName').valid &&
+                      tenantForm.get('tenantFormGuardianName').touched
+                    "
+                  >
+                    Guardian Name is Required.
+                  </p>
+                </div>
+                <div class="form-group">
+                  <input
+                    type="text"
+                    class="form-control form-control-user"
+                    id="exampleInputEmail"
+                    placeholder="Guardian Address"
+                    formControlName="tenantFormGuardianAddress"
+                  />
+                  <p
+                    class="pt-2 text-danger center"
+                    *ngIf="
+                      !tenantForm.get('tenantFormGuardianAddress').valid &&
+                      tenantForm.get('tenantFormGuardianAddress').touched
+                    "
+                  >
+                    Guardian Address is Required.
+                  </p>
+                </div>
+                <div class="form-group">
+                  <input
+                    type="number"
+                    class="form-control form-control-user"
+                    placeholder="Guardian Phone"
+                    formControlName="tenantFormGuardianPhoneNumber"
+                  />
+                  <p
+                    class="pt-2 text-danger center"
+                    *ngIf="
+                      tenantForm.get('tenantFormGuardianPhoneNumber').touched &&
+                      !tenantForm.get('tenantFormGuardianPhoneNumber').valid
+                    "
+                  >
+                  Guardian Phone is Required | Guardian Phone must be valid.
+                  </p>
+                </div>
+                <!-- Document Upload for Guardian -->
+                <div class="form-group row">
+                  <div class="col-sm-4 mb-2 mb-sm-0">
+                    <h3 class="fileDesign">PanCard</h3>
+                  </div>
+                  <div class="col-sm-8">
+                    <input
+                      type="file"
+                      (change)="fileUploadTenant($event, 'tenantFormGuardianPanCard')"
+                      class="choose"
+                      placeholder="First Name"
+                      formControlName="tenantFormGuardianPanCard"
+                    />
+                  </div>
+                  <p
+                    class="pt-2 text-danger center"
+                    *ngIf="
+                      !tenantForm.get('tenantFormGuardianPanCard').valid &&
+                      tenantForm.get('tenantFormGuardianPanCard').touched
+                    "
+                  >
+                  GuardianPanCard is Required.
+                  </p>
+                </div>
+                <button [disabled]="!tenantForm.valid" class="btn btn-primary btn-user btn-block">
+                  Register Account
+                </button>
+                <hr />
+              </form>
+              <hr />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

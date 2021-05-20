@@ -5,6 +5,7 @@ const PortLocation = {
   matchData: 'http://localhost:3100/loginData',
   postUserDataTenant: 'http://localhost:3100/tenantData',
   getTypeResponse: "http://localhost:3100/getTypeResponse",
+  sendTenantRegisterFormData: "http://localhost:3100/tenantRegisterFormData",
 };
 
 @Injectable()
@@ -24,6 +25,10 @@ export class ServerAccess {
 
   sendUserDataTenant(data) {
     return this.http.post(PortLocation.postUserDataTenant, data);
+  }
+
+  tenantSendFormData(data) {
+    return this.http.post(PortLocation.sendTenantRegisterFormData, data);
   }
 
 }

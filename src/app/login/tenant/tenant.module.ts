@@ -2,14 +2,15 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { TenantRoutingModule } from './tenant-routing.module';
-import { TenantFormComponent } from './tenant-form/tenant-form.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
-  declarations: [TenantFormComponent],
+  declarations: [],
   imports: [
     CommonModule,
-    TenantRoutingModule
+    TenantRoutingModule,
+    ReactiveFormsModule
   ]
 })
 export class TenantModule { }

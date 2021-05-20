@@ -1,11 +1,21 @@
-const getTenentData = (id, res) => {
+const getTenentData = (req, res) => {
   try {
-    res.send(200).json({message: "success"})
+    res.status(200).json({message: "success"})
   } catch (e) {
-    res.send(404).json({message: "In valid API call", error: e})
+    res.status(404).json({message: "In valid API call", error: e})
+  }
+}
+
+const registerTenant = (req, res) => {
+  try {
+
+    res.status(200).json({message: "success"})
+  } catch (e) {
+    res.status(404).json({message: "In valid API call", error: e})
   }
 }
 
 module.exports = {
-  getTenentData
+  getTenentData,
+  registerTenant
 };

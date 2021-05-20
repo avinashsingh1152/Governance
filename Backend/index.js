@@ -5,6 +5,7 @@ const cors = require('cors');
 
 const app = express();
 const login = require('./login-component');
+const tenant = require('./tenantOperation');
 const bodyparser = require('body-parser');
 
 
@@ -17,6 +18,7 @@ app.use(cors({
 app.post('/loginData', login.loginUserId);
 app.post('/getTypeResponse', login.getTypeResponse);
 app.post('/tenantData', login.postTenant);
+app.post('/tenantRegisterFormData', tenant.registerTenant);
 
 
 app.listen(port, () => {
