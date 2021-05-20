@@ -16,6 +16,7 @@ export class ServerAccess {
 
   matchUserData(data) {
     var value = {uid: data};
+    
     return this.http.post(PortLocation.matchData, value);
   }
 
