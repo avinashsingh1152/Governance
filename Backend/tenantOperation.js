@@ -10,6 +10,7 @@ const getTenentData = (req, res) => {
 
 const registerTenant = (req, res) => {
   try {
+    console.log("asdasd");
     db.ref('tenant').child(
       'mike').set({'firstName': "Avinash", 'lastName': "Singh", 'gender': "male",
              'dateOfBirth': "6-11-1999"})
